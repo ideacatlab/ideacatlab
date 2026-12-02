@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="EatDeck">
+  <rect x="18.5" y="18" width="23" height="30" rx="5" fill="#12B5A5" stroke="#15171F" stroke-width="2.6" transform="rotate(-21 32 53)"/>
+  <rect x="22.5" y="18" width="23" height="30" rx="5" fill="#6C5CE7" stroke="#15171F" stroke-width="2.6" transform="rotate(21 32 53)"/>
+  <rect x="20.5" y="18" width="23" height="30" rx="5" fill="#FF5C2B" stroke="#15171F" stroke-width="2.6"/>
+  <g transform="translate(32 32) scale(0.145)" fill="#15171F">
+    <rect x="-26.5" y="-61" width="13" height="50" rx="6.5"/>
+    <rect x="-6.5" y="-61" width="13" height="50" rx="6.5"/>
+    <rect x="13.5" y="-61" width="13" height="50" rx="6.5"/>
+    <rect x="-26.5" y="-23" width="53" height="16" rx="5"/>
+    <polygon points="-26.5,-9 -7,13 7,13 26.5,-9"/>
+    <rect x="-6.5" y="9" width="13" height="52" rx="6.5"/>
+  </g>
+</svg>
