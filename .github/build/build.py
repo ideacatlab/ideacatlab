@@ -721,11 +721,16 @@ BUTTONS = [
 
 A = ".github/assets/"
 PHONE = "(max-width: 600px)"
+# GitHub's own script rewrites every <source> whose media mentions prefers-color-scheme
+# to match the viewer's GitHub theme, dropping anything else in the query. A combined
+# "phone and dark" source therefore matched on desktop too. Until the phone layouts can
+# be served another way, only the dark/light sources GitHub documents are emitted.
+PHONE_LAYOUTS = False
 
 
 def pic(name, alt, href=None, responsive=True):
     srcs = ""
-    if responsive:
+    if responsive and PHONE_LAYOUTS:
         srcs += (f'<source media="{PHONE} and (prefers-color-scheme: dark)" srcset="{A}{name}-m-dark.svg">'
                  f'<source media="{PHONE}" srcset="{A}{name}-m-light.svg">')
     srcs += f'<source media="(prefers-color-scheme: dark)" srcset="{A}{name}-dark.svg">'
@@ -773,7 +778,7 @@ def build():
         f.unlink()
     total = n = 0
     for t in THEMES.values():
-        for m in (False, True):
+        for m in ((False, True) if PHONE_LAYOUTS else (False,)):
             pieces = [hero(t, m), ticker(t, m),
                       header("01", "WHAT WE OWN", "3 COMPANIES", t, m), *ventures(t, m),
                       header("02", "AI, AT SCALE", "IN PRODUCTION", t, m), ai(t, m),
