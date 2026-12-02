@@ -266,23 +266,23 @@ def hero(t, m):
     if m:
         lines, size, y0, lh = ["Software that", "shows up on", "the "], 56, 146, 58
     else:
-        lines, size, y0, lh = ["Software that shows up", "on the "], 66, 158, 68
+        lines, size, y0, lh = ["Software that shows up", "on the "], 50, 136, 52
     for i, line in enumerate(lines):
         x = s.text(0, y0 + i * lh, line, "serif", size, t["ink"], cls="rise",
                    style=f"animation-delay:{i * .1:.1f}s")
     s.text(x, y0 + (len(lines) - 1) * lh, "P&L.", "serif-i", size, t["accent"], cls="rise",
            style=f"animation-delay:{(len(lines) - 1) * .1:.1f}s")
-    sub_y = y0 + (len(lines) - 1) * lh + 46
+    sub_y = y0 + (len(lines) - 1) * lh + (46 if m else 38)
     last = s.para(0, sub_y, "Code, servers and AI for companies that are outgrowing their tools.",
-                  "sans", 15, t["muted"], w if m else 520, 23, cls="rise", style="animation-delay:.3s")
-    last += 23
-    s.text(0, last, "Shipping since 2017.", "sans-m", 15, t["ink"], cls="rise", style="animation-delay:.4s")
+                  "sans", 15 if m else 14, t["muted"], w if m else 470, 23 if m else 21, cls="rise", style="animation-delay:.3s")
+    last += 23 if m else 21
+    s.text(0, last, "Shipping since 2017.", "sans-m", 15 if m else 14, t["ink"], cls="rise", style="animation-delay:.4s")
 
     # growth chart: right column on desktop, a strip under the copy on a phone
     if m:
         x0, x1, yt, yb = 0, w, last + 34, last + 130
     else:
-        x0, x1, yt, yb = 610, W, 96, 300
+        x0, x1, yt, yb = 600, W, 88, 250
     span = x1 - x0
     for yr in (2017, 2020, 2023, 2026):
         gx = x0 + (yr - 2017) / 9 * span * .945
@@ -382,23 +382,25 @@ def venture(t, m, key, kind, url, lh, headline, body, foot, instrument, ih):
     s.text(pad + 16, pad + 10, kind, "mono-m", 10.5, t["muted"], ls=1.6)
     if not m:
         s.text(w - pad, pad + 10, url + " ↗", "mono", 11, t["muted"], anchor="end", ls=.6)
-    logo(s, key, pad, pad + 36, lh)
+    if not m:
+        pad, lh = 26, lh * .78
+    logo(s, key, pad, pad + (36 if m else 30), lh)
     colw = w - 2 * pad if m else 430
-    y = pad + 36 + lh + 34
-    y = s.para(pad, y, headline, "sans-m", 18, t["ink"], colw, 25)
-    y = s.para(pad, y + 26, body, "sans", 14, t["muted"], colw, 22)
+    y = pad + (36 if m else 30) + lh + (34 if m else 30)
+    y = s.para(pad, y, headline, "sans-m", 18 if m else 16, t["ink"], colw, 25 if m else 22)
+    y = s.para(pad, y + (26 if m else 23), body, "sans", 14 if m else 13.5, t["muted"], colw, 22 if m else 20)
     if m:
         iy = y + 30
         instrument(s, pad, iy, w - 2 * pad)
         y = iy + ih
     else:
-        instrument(s, 510, pad + 46, W - 510 - pad)
-        y = max(y, pad + 46 + ih)
-    s.hline(pad, w - pad, y + 26)
-    s.runs(pad, y + 50, foot)
+        instrument(s, 510, pad + 34, W - 510 - pad)
+        y = max(y, pad + 34 + ih)
+    s.hline(pad, w - pad, y + 22)
+    s.runs(pad, y + 44, foot)
     if m:
         s.text(w - pad, y + 50, url + " ↗", "mono", 11, t["muted"], anchor="end")
-    s.h = y + 50 + pad - 4
+    s.h = y + (50 if m else 44) + pad - 6
     panel(s, s.h)
     return s
 
@@ -407,9 +409,9 @@ def turbocat_instrument(s, x, y, w):
     t = s.t
     for i, (num, label) in enumerate([("50+", "SHIPPED"), ("6 wk", "BRIEF TO LIVE"), ("24h", "REPLY TIME")]):
         cx = x + i * w / 3
-        s.text(cx, y + 40, num, "serif", 44, t["ink"])
-        s.text(cx, y + 62, label, "mono", 10, t["muted"], ls=1.2)
-    by, lw = y + 104, 44
+        s.text(cx, y + 34, num, "serif", 36, t["ink"])
+        s.text(cx, y + 54, label, "mono", 10, t["muted"], ls=1.2)
+    by, lw = y + 92, 44
     seg = (w - lw - 5 * 5) / 6
     cycle = 7.2
     for i in range(6):
@@ -468,7 +470,7 @@ VENTURES = [
      "Web apps, custom software, automation and the infrastructure under all of it. "
      "For marketing agencies, we're the tech team they never had to hire.",
      [("Design, code, servers, support.", "mono-m", 11, "ink"), (" One team.", "mono", 11, "muted")],
-     turbocat_instrument, 130),
+     turbocat_instrument, 118),
     ("eatdeck", "RESTAURANT OPS  /  OURS", "eatdeck.com", 30,
      "Three delivery apps. One screen.",
      "Glovo, Wolt and Bolt Food orders, menus and numbers in one dashboard. "
@@ -495,12 +497,13 @@ def ventures(t, m):
 def ai(t, m):
     w = MW if m else W
     s = SVG("ai", w, 0, t, m)
-    size = 42 if m else 52
-    s.text(0, 58, "AI that does the work,", "serif", size, t["ink"])
-    s.text(0, 58 + size * 1.08, "not the demo.", "serif-i", size, t["accent"])
-    y = s.para(0, 58 + size * 1.08 + 40, "Our agents write code, drive phones, post content and report back. "
+    size = 42 if m else 40
+    top0 = 58 if m else 50
+    s.text(0, top0, "AI that does the work,", "serif", size, t["ink"])
+    s.text(0, top0 + size * 1.08, "not the demo.", "serif-i", size, t["accent"])
+    y = s.para(0, top0 + size * 1.08 + (40 if m else 34), "Our agents write code, drive phones, post content and report back. "
                "Every day, in production, and every run is tied to a number someone cares about.",
-               "sans", 15, t["muted"], w if m else 450, 23)
+               "sans", 15 if m else 14, t["muted"], w if m else 430, 23 if m else 21)
     g = 7
     if m:
         cols, rows = 16, 3
@@ -508,8 +511,8 @@ def ai(t, m):
         ph = pw * 1.8
         gx, gy = 0, y + 34
     else:
-        cols, rows, pw, ph = 15, 4, 14, 26
-        gx, gy = W - cols * (pw + g) + g, 28
+        cols, rows, pw, ph, g = 16, 4, 12, 22, 6
+        gx, gy = W - cols * (pw + g) + g, 24
     s.css.append("@keyframes post{0%,100%{fill-opacity:.12}8%{fill-opacity:1}30%{fill-opacity:.35}}")
     for r in range(rows):
         for c in range(cols):
@@ -521,7 +524,7 @@ def ai(t, m):
     gb = gy + rows * (ph + g) + 12
     s.text(gx + cols * (pw + g) - g, gb, "EVERY CELL IS A REAL IPHONE", "mono", 10, t["faint"],
            anchor="end", ls=1.4)
-    top = max(y, gb) + 34
+    top = max(y, gb) + (34 if m else 28)
     s.hline(0, w, top)
     cols3 = [
         ("AGENTS THAT SHIP", "Claude, GPT and Gemini agents coding in parallel on our own boxes. "
@@ -540,9 +543,9 @@ def ai(t, m):
     else:
         for i, (h, body) in enumerate(cols3):
             x = i * 302
-            s.text(x, top + 34, h, "mono-m", 10.5, t["accent"], ls=1.6)
-            s.para(x, top + 60, body, "sans", 14, t["muted"], 268, 21)
-        s.h = top + 60 + 21 * 2 + 14
+            s.text(x, top + 30, h, "mono-m", 10.5, t["accent"], ls=1.6)
+            s.para(x, top + 54, body, "sans", 13.5, t["muted"], 268, 20)
+        s.h = top + 54 + 20 * 2 + 12
     return s
 
 
@@ -566,7 +569,9 @@ def row(i, t, m):
     s = SVG(f"row-{key}", w, 0, t, m)
     s.hline(0, w, 0.5)
     box = 42  # every logo sits on the same optical line, whatever its shape
-    logo(s, key, 0, 26 + (box - lh) / 2, lh)
+    if not m:
+        box, lh = 34, lh * .8
+    logo(s, key, 0, (26 if m else 20) + (box - lh) / 2, lh)
     if m:
         s.text(w, 60, metric, "serif", 38, t[key], anchor="end")
         y = s.para(0, 108, desc, "sans", 14, t["muted"], w, 21)
@@ -574,11 +579,11 @@ def row(i, t, m):
         s.h = y + 54
         s.text(w, 82, mlabel, "mono", 10, t["muted"], anchor="end", ls=1)
     else:
-        s.runs(0, 96, [(kind + "  ", "mono-m", 10.5, t["muted"]), (url + " ↗", "mono", 10.5, t["faint"])])
-        s.para(310, 52, desc, "sans", 14, t["muted"], 330, 21)
-        s.text(W, 62, metric, "serif", 44, t[key], anchor="end")
-        s.text(W, 86, mlabel, "mono", 10, t["muted"], anchor="end", ls=1.2)
-        s.h = 122
+        s.runs(0, 76, [(kind + "  ", "mono-m", 10.5, t["muted"]), (url + " ↗", "mono", 10.5, t["faint"])])
+        s.para(300, 40, desc, "sans", 13.5, t["muted"], 350, 20)
+        s.text(W, 48, metric, "serif", 34, t[key], anchor="end")
+        s.text(W, 68, mlabel, "mono", 10, t["muted"], anchor="end", ls=1.2)
+        s.h = 96
     if i == len(ROWS) - 1:
         s.hline(0, w, s.h - .5)
     return s
@@ -618,7 +623,7 @@ def stack(t, m):
         rows.append(cur)
         head = 30 if m else 0
         h = 16 + head + len(rows) * chip_h + (len(rows) - 1) * 7 + 12
-        h = max(h, 54)
+        h = max(h, 54 if m else 44)
         s.raw(f'<rect x=".5" y="{y + .5}" width="{w - 1}" height="{h - 1}" rx="12" '
               f'fill="{t["panel"]}" stroke="{t["line"]}"/>')
         start = i / n * 70
@@ -655,7 +660,7 @@ def rules(t, m):
         ("If it doesn't move a number,", "it waits."),
         ("Own the servers.", "Sleep at night."),
     ]
-    size = 24 if m else 28
+    size = 24 if m else 22
     if m:
         y = 74
         for i, (a, b) in enumerate(items):
@@ -666,11 +671,11 @@ def rules(t, m):
         s.h = y - 34
     else:
         for i, (a, b) in enumerate(items):
-            x, y = (i % 2) * 450, 78 + (i // 2) * 92
+            x, y = (i % 2) * 450, 66 + (i // 2) * 72
             s.text(x, y - 2, f"0{i + 1}", "mono", 10, t["faint"], ls=1)
-            s.text(x + 32, y, a, "serif", size, t["ink"])
-            s.text(x + 32, y + 32, b, "serif-i", size, t["muted"])
-        s.h = 78 + 92 + 50
+            s.text(x + 30, y, a, "serif", size, t["ink"])
+            s.text(x + 30, y + 26, b, "serif-i", size, t["muted"])
+        s.h = 66 + 72 + 40
     return s
 
 
@@ -684,24 +689,24 @@ def outro(t, m):
         y = s.para(0, 146, "Tell me which one. I'll tell you how I'd move it, usually within a day.",
                    "sans", 15, t["muted"], w, 22)
     else:
-        s.text(0, 78, "Got a number that needs to move?", "serif", 48, t["ink"])
-        y = s.para(0, 114, "Tell me which one. I'll tell you how I'd move it, usually within a day.",
-                   "sans", 15, t["muted"], w, 22)
+        s.text(0, 64, "Got a number that needs to move?", "serif", 36, t["ink"])
+        y = s.para(0, 94, "Tell me which one. I'll tell you how I'd move it, usually within a day.",
+                   "sans", 14, t["muted"], w, 21)
     s.h = y + 16
     return s
 
 
 def button(key, label, primary, t):
-    pad, size = 22, 13
+    pad, size = 18, 12
     w = round(width(label, "mono-m", size, 0.8) + pad * 2)
-    s = SVG(f"btn-{key}", w, 48, t, False)
+    s = SVG(f"btn-{key}", w, 40, t, False)
     if primary:
-        s.raw(f'<rect x="0" y="0" width="{w}" height="48" rx="24" fill="{t["accent"]}"/>')
-        s.text(w / 2, 29.5, label, "mono-m", size, t["on_accent"], anchor="middle", ls=.8)
+        s.raw(f'<rect x="0" y="0" width="{w}" height="40" rx="20" fill="{t["accent"]}"/>')
+        s.text(w / 2, 24.5, label, "mono-m", size, t["on_accent"], anchor="middle", ls=.8)
     else:
-        s.raw(f'<rect x=".5" y=".5" width="{w - 1}" height="47" rx="23.5" stroke="{t["line"]}" '
+        s.raw(f'<rect x=".5" y=".5" width="{w - 1}" height="39" rx="19.5" stroke="{t["line"]}" '
               f'fill="{t["panel"]}"/>')
-        s.text(w / 2, 29.5, label, "mono-m", size, t["ink"], anchor="middle", ls=.8)
+        s.text(w / 2, 24.5, label, "mono-m", size, t["ink"], anchor="middle", ls=.8)
     return s
 
 
