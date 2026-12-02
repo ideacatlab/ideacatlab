@@ -126,6 +126,18 @@ THEMES = {
     ),
 }
 
+# Phone files carry both palettes and pick one from the phone's own appearance setting,
+# because a <source> that mentions prefers-color-scheme is rewritten by GitHub (see PHONE_LAYOUTS).
+AUTO = {k: (v if k == "name" else f"var(--{k})") for k, v in THEMES["dark"].items()}
+AUTO["name"] = "auto"
+AUTO_CSS = (
+    ":root{" + "".join(f"--{k}:{v};" for k, v in THEMES["light"].items() if k != "name") + "}"
+    "@media (prefers-color-scheme: dark){:root{"
+    + "".join(f"--{k}:{v};" for k, v in THEMES["dark"].items() if k != "name") + "}"
+    ".only-light{display:none}.only-dark{display:inline}}"
+)
+AUTO_CSS = ".only-dark{display:none}" + AUTO_CSS
+
 BASE_CSS = """
 @media (prefers-reduced-motion: reduce){*{animation:none!important}}
 @keyframes ring{0%{r:3;opacity:.7}100%{r:14;opacity:0}}
@@ -142,6 +154,8 @@ class SVG:
         self.name, self.w, self.h, self.t, self.m = name, w, h, t, m
         self.used = defaultdict(set)
         self.parts, self.css, self.defs, self.under = [], [BASE_CSS], [], []
+        if t["name"] == "auto":
+            self.css.append(AUTO_CSS)
 
     def text(self, x, y, s, font, size, fill, anchor="start", ls=0, cls="", style=""):
         self.used[font] |= set(s)
@@ -218,6 +232,15 @@ def viewbox(src):
 def logo(s, key, x, y, h):
     """Draws a brand logo `h` units tall with its top-left at (x, y). Returns its width."""
     t = s.t
+    if t["name"] == "auto":
+        w = 0
+        for nm in ("light", "dark"):
+            s.raw(f'<g class="only-{nm}">')
+            s.t = THEMES[nm]
+            w = logo(s, key, x, y, h)
+            s.raw("</g>")
+        s.t = t
+        return w
     if key == "turbocat":
         src = (LOGOS / f"turbocat-{t['name']}.svg").read_text()
     elif key == "expert":
@@ -722,17 +745,16 @@ BUTTONS = [
 A = ".github/assets/"
 PHONE = "(max-width: 600px)"
 # GitHub's own script rewrites every <source> whose media mentions prefers-color-scheme
-# to match the viewer's GitHub theme, dropping anything else in the query. A combined
-# "phone and dark" source therefore matched on desktop too. Until the phone layouts can
-# be served another way, only the dark/light sources GitHub documents are emitted.
-PHONE_LAYOUTS = False
+# to match the viewer's GitHub theme, dropping anything else in the query, so a combined
+# "phone and dark" source matched on desktop too. Phone sources therefore only test the
+# width, and each phone SVG switches palette itself (AUTO).
+PHONE_LAYOUTS = True
 
 
 def pic(name, alt, href=None, responsive=True):
     srcs = ""
     if responsive and PHONE_LAYOUTS:
-        srcs += (f'<source media="{PHONE} and (prefers-color-scheme: dark)" srcset="{A}{name}-m-dark.svg">'
-                 f'<source media="{PHONE}" srcset="{A}{name}-m-light.svg">')
+        srcs += f'<source media="{PHONE}" srcset="{A}{name}-m-auto.svg">'
     srcs += f'<source media="(prefers-color-scheme: dark)" srcset="{A}{name}-dark.svg">'
     width_attr = ' width="100%"' if responsive else ""
     p = f'<picture>{srcs}<img alt="{html.escape(alt)}" src="{A}{name}-light.svg"{width_attr}></picture>'
@@ -777,8 +799,9 @@ def build():
     for f in OUT.glob("*.svg"):
         f.unlink()
     total = n = 0
-    for t in THEMES.values():
-        for m in ((False, True) if PHONE_LAYOUTS else (False,)):
+    combos = [(THEMES["dark"], False), (THEMES["light"], False)] + ([(AUTO, True)] if PHONE_LAYOUTS else [])
+    for t, m in combos:
+        if True:
             pieces = [hero(t, m), ticker(t, m),
                       header("01", "WHAT WE OWN", "3 COMPANIES", t, m), *ventures(t, m),
                       header("02", "AI, AT SCALE", "IN PRODUCTION", t, m), ai(t, m),
