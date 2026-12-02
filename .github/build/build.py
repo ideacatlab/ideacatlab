@@ -273,23 +273,28 @@ def hero(t, m):
     s.text(x, y0 + (len(lines) - 1) * lh, "P&L.", "serif-i", size, t["accent"], cls="rise",
            style=f"animation-delay:{(len(lines) - 1) * .1:.1f}s")
     sub_y = y0 + (len(lines) - 1) * lh + 46
-    last = s.para(0, sub_y, "I build the code, the servers and the AI that run underneath companies "
-                  "growing faster than their tools can keep up.", "sans", 15, t["muted"],
-                  w if m else 520, 23, cls="rise", style="animation-delay:.3s")
+    last = s.para(0, sub_y, "Code, servers and AI for companies that are outgrowing their tools.",
+                  "sans", 15, t["muted"], w if m else 520, 23, cls="rise", style="animation-delay:.3s")
+    last += 23
+    s.text(0, last, "Shipping since 2017.", "sans-m", 15, t["ink"], cls="rise", style="animation-delay:.4s")
 
     # growth chart: right column on desktop, a strip under the copy on a phone
     if m:
         x0, x1, yt, yb = 0, w, last + 34, last + 130
     else:
-        x0, x1, yt, yb = 640, W, 96, 300
+        x0, x1, yt, yb = 610, W, 96, 300
     span = x1 - x0
-    for i, yr in enumerate(["2023", "2024", "2025", "2026"]):
-        gx = x0 + i * span / 3.6
+    for yr in (2017, 2020, 2023, 2026):
+        gx = x0 + (yr - 2017) / 9 * span * .945
         s.raw(f'<line x1="{gx:.1f}" x2="{gx:.1f}" y1="{yt}" y2="{yb}" stroke="{t["line"]}" stroke-dasharray="2 4"/>')
-        s.text(gx + 4, yb + 18, yr, "mono", 10, t["faint"], ls=1)
+        if yr == 2026:
+            s.text(x1, yb + 18, str(yr), "mono", 10, t["faint"], anchor="end", ls=1)
+        else:
+            s.text(gx + 4, yb + 18, str(yr), "mono", 10, t["faint"], ls=1)
     s.hline(x0, x1, yb)
-    shape = [(0, .06), (.12, .08), (.25, .11), (.35, .15), (.45, .19), (.55, .27),
-             (.65, .34), (.73, .47), (.82, .59), (.88, .75), (.945, .88)]
+    # 2017 to now: a slow start, then compounding
+    shape = [(0, .03), (.1, .04), (.2, .06), (.3, .08), (.4, .11), (.5, .15), (.6, .21),
+             (.68, .29), (.76, .39), (.83, .52), (.89, .69), (.945, .88)]
     pts = [(x0 + a * span, yb - b * (yb - yt)) for a, b in shape]
     d = "M" + " L".join(f"{a:.1f},{b:.1f}" for a, b in pts)
     tip = pts[-1]
@@ -315,7 +320,8 @@ TICKER = [
     "€33.1M CLIENT SALES · EXPERT MARKETING",
     "500+ DRIVERS PLACED · AUTOREKRUT",
     "BRIEF TO PRODUCTION IN 6 WEEKS",
-    "AI AGENTS ON REAL IPHONES · ALI REMOTE",
+    "4,000+ REAL IPHONES · ALI REMOTE",
+    "SHIPPING SINCE 2017",
     "A CODING-AGENT BOX IN ~60S · CLOSEDLID",
     "3 DELIVERY APPS, 1 SCREEN · EATDECK",
     "TESTED IN 58 INDUSTRIES",
@@ -461,8 +467,7 @@ VENTURES = [
      "From brief to production in six weeks.",
      "Web apps, custom software, automation and the infrastructure under all of it. "
      "For marketing agencies, we're the tech team they never had to hire.",
-     [("Laravel", "mono-m", 11, "ink"), (" shop, ", "mono", 11, "muted"),
-      ("own servers", "mono-m", 11, "ink"), (", answers in a day", "mono", 11, "muted")],
+     [("Design, code, servers, support.", "mono-m", 11, "ink"), (" One team.", "mono", 11, "muted")],
      turbocat_instrument, 130),
     ("eatdeck", "RESTAURANT OPS  /  OURS", "eatdeck.com", 30,
      "Three delivery apps. One screen.",
@@ -493,8 +498,8 @@ def ai(t, m):
     size = 42 if m else 52
     s.text(0, 58, "AI that does the work,", "serif", size, t["ink"])
     s.text(0, 58 + size * 1.08, "not the demo.", "serif-i", size, t["accent"])
-    y = s.para(0, 58 + size * 1.08 + 40, "We run agents in production: writing code, driving phones, "
-               "posting content and reporting back. Every run is logged and measured against a number.",
+    y = s.para(0, 58 + size * 1.08 + 40, "Our agents write code, drive phones, post content and report back. "
+               "Every day, in production, and every run is tied to a number someone cares about.",
                "sans", 15, t["muted"], w if m else 450, 23)
     g = 7
     if m:
@@ -519,12 +524,12 @@ def ai(t, m):
     top = max(y, gb) + 34
     s.hline(0, w, top)
     cols3 = [
-        ("AGENTS THAT SHIP", "Claude Code and Codex working in parallel on our own boxes. "
-                             "We review, test and deploy what they write."),
+        ("AGENTS THAT SHIP", "Claude, GPT and Gemini agents coding in parallel on our own boxes. "
+                             "People review, test and ship what they write."),
         ("PHONES THAT POST", "Fleets of real iPhones driven by automations and MCP. "
-                             "Social media at a scale no team of people can match."),
+                             "Social at a volume no team of people could keep up with."),
         ("NUMBERS THAT MOVE", "Reach, leads, revenue. If an automation doesn't move one "
-                              "of them, we switch it off."),
+                              "of them, it gets switched off."),
     ]
     if m:
         y = top + 34
@@ -545,9 +550,10 @@ ROWS = [
     ("expert", 40, "PARTNER AGENCY", "expertmarketing.ro",
      "Romania's sales-first agency. Their CRM, audit engine and funnels run on code we write.",
      "€33.1M", "CLIENT SALES GENERATED"),
-    ("ali", 30, "PLATFORM WE BUILD", "aliremote.com",
-     "Racks of real iPhones, controlled from a browser. API, MCP and automations on top.",
-     "0", "EMULATORS INVOLVED"),
+    ("ali", 30, "BUILT WITH THE ALI TEAM", "aliremote.com",
+     "Racks of real iPhones, run from a browser, with API, MCP and automations on top. "
+     "We build it together with the ALI team, and we're still at it.",
+     "4,000+", "REAL IPHONES MANAGED"),
     ("autorekrut", 40, "RECRUITING PLATFORM", "autorekrut.de",
      "Truck drivers from across Europe matched with German fleets. Eight languages, one pipeline.",
      "500+", "DRIVERS PLACED"),
@@ -578,38 +584,93 @@ def row(i, t, m):
     return s
 
 
+LAYERS = [
+    ("FRONTEND", ["React", "Next.js", "Vue", "Livewire", "Alpine", "Tailwind"]),
+    ("BACKEND", ["Laravel", "FastAPI", "Node.js", "Python", "PHP", "queues & workers"]),
+    ("AI", ["Claude", "OpenAI", "Gemini", "DeepSeek", "MCP servers", "agent fleets"]),
+    ("AUTOMATION", ["iOS device fleets", "Playwright", "scrapers", "webhooks", "cron"]),
+    ("DATA", ["Postgres", "MySQL", "Redis", "Supabase", "SQLite"]),
+    ("INFRA", ["Docker", "Hetzner", "AWS", "Vercel", "Cloudflare", "Forge", "Coolify", "Tailscale"]),
+]
+
+
 def stack(t, m):
+    """The stack, drawn as one: layers from the screen down to the metal,
+    with a request falling through them on a loop."""
     w = MW if m else W
     s = SVG("stack", w, 0, t, m)
-    s.text(0, 24, "STACK", "mono-m", 10.5, t["accent"], ls=1.8)
-    lines = [
-        ("Laravel", " · Livewire · Alpine · Tailwind"),
-        ("Vue", " · React · Node · Python"),
-        ("Postgres", " · MySQL · Redis"),
-        ("Docker", " · Forge · Hetzner · Cloudflare"),
-        ("Claude Code", " · Codex · MCP · iOS automation"),
+    chip_font, chip_size, chip_pad, chip_gap, chip_h = "mono", 12, 10, 7, 26
+    label_w = 0 if m else 150
+    y = 0
+    n = len(LAYERS)
+    cycle = 4.8
+    for i, (name, items) in enumerate(LAYERS):
+        # lay the chips out first so a layer knows how tall it is
+        avail = w - 2 * 16 - label_w
+        rows, cur, cx = [], [], 0
+        for it in items:
+            cw = width(it, chip_font, chip_size) + 2 * chip_pad
+            if cur and cx + cw > avail:
+                rows.append(cur)
+                cur, cx = [], 0
+            cur.append((it, cw))
+            cx += cw + chip_gap
+        rows.append(cur)
+        head = 30 if m else 0
+        h = 16 + head + len(rows) * chip_h + (len(rows) - 1) * 7 + 12
+        h = max(h, 54)
+        s.raw(f'<rect x=".5" y="{y + .5}" width="{w - 1}" height="{h - 1}" rx="12" '
+              f'fill="{t["panel"]}" stroke="{t["line"]}"/>')
+        start = i / n * 70
+        s.css.append(f"@keyframes lay{i}{{0%,{start:.0f}%{{opacity:0}}{start + 6:.0f}%{{opacity:1}}"
+                     f"{start + 22:.0f}%,100%{{opacity:0}}}}")
+        s.raw(f'<rect x=".5" y="{y + .5}" width="{w - 1}" height="{h - 1}" rx="12" fill="none" '
+              f'stroke="{t["accent"]}" style="opacity:0;animation:lay{i} {cycle}s ease-in-out infinite"/>')
+        ly = y + (24 if m else h / 2 + 4)
+        s.text(16, ly, f"0{i + 1}", "mono", 10, t["faint"], ls=1)
+        s.text(42, ly, name, "mono-m", 10.5, t["accent"], ls=1.6)
+        cy = y + 16 + head - (0 if m else 0)
+        if not m:
+            cy = y + (h - (len(rows) * chip_h + (len(rows) - 1) * 7)) / 2
+        for r, row_items in enumerate(rows):
+            cx = 16 + label_w
+            for it, cw in row_items:
+                ry = cy + r * (chip_h + 7)
+                s.raw(f'<rect x="{cx:.1f}" y="{ry:.1f}" width="{cw:.1f}" height="{chip_h}" rx="7" '
+                      f'fill="{t["well"]}"/>')
+                s.text(cx + chip_pad, ry + 17.5, it, chip_font, chip_size, t["ink"])
+                cx += cw + chip_gap
+        y += h + 8
+    s.h = y - 8
+    return s
+
+
+def rules(t, m):
+    w = MW if m else W
+    s = SVG("rules", w, 0, t, m)
+    s.text(0, 30, "HOUSE RULES", "mono-m", 10.5, t["accent"], ls=1.8)
+    items = [
+        ("Ship in weeks.", "Quarters are for reports."),
+        ("Automate it", "the second time you do it."),
+        ("If it doesn't move a number,", "it waits."),
+        ("Own the servers.", "Sleep at night."),
     ]
-    for i, (a, b) in enumerate(lines):
-        s.runs(0, 62 + i * 34, [(a, "mono-m", 13, t["ink"]), (b, "mono", 13, t["muted"])])
+    size = 24 if m else 28
     if m:
-        x, y0 = 0, 62 + 5 * 34 + 20
-        s.hline(0, w, y0 - 14)
+        y = 74
+        for i, (a, b) in enumerate(items):
+            s.text(0, y - 2, f"0{i + 1}", "mono", 10, t["faint"], ls=1)
+            s.text(30, y, a, "serif", size, t["ink"])
+            s.text(30, y + 28, b, "serif-i", size, t["muted"])
+            y += 76
+        s.h = y - 34
     else:
-        x, y0 = 480, 0
-        s.raw(f'<line x1="{x - 36}" x2="{x - 36}" y1="8" y2="228" stroke="{t["line"]}"/>')
-    s.text(x, y0 + 24, "HOUSE RULES", "mono-m", 10.5, t["accent"], ls=1.8)
-    rules = [
-        ("Ship in weeks. ", "Quarters are for reports."),
-        ("Automate it ", "the second time you do it."),
-        ("If it doesn't move a number, ", "it waits."),
-        ("Own the servers. ", "Sleep at night."),
-    ]
-    rs = 21 if m else 23
-    for i, (a, b) in enumerate(rules):
-        yy = y0 + 66 + i * 46
-        s.text(x, yy - 2, f"0{i + 1}", "mono", 10, t["faint"], ls=1)
-        s.runs(x + 30, yy, [(a, "serif", rs, t["ink"]), (b, "serif-i", rs, t["muted"])])
-    s.h = y0 + 66 + 3 * 46 + 24
+        for i, (a, b) in enumerate(items):
+            x, y = (i % 2) * 450, 78 + (i // 2) * 92
+            s.text(x, y - 2, f"0{i + 1}", "mono", 10, t["faint"], ls=1)
+            s.text(x + 32, y, a, "serif", size, t["ink"])
+            s.text(x + 32, y + 32, b, "serif-i", size, t["muted"])
+        s.h = 78 + 92 + 50
     return s
 
 
@@ -685,12 +746,12 @@ def readme():
         pic("h03", "03. Who we build with"),
         "<br>\n".join(pic(f"row-{k}", alt, url) for k, alt, url in [
             ("expert", "Expert Marketing. €33.1M in client sales.", "https://expertmarketing.ro"),
-            ("ali", "ALI Remote. Real iPhones, controlled from a browser.", "https://aliremote.com"),
+            ("ali", "ALI Remote, built with the ALI team. 4,000+ real iPhones managed.", "https://aliremote.com"),
             ("autorekrut", "Autorekrut. 500+ truck drivers placed.", "https://autorekrut.de")]),
         pic("h04", "04. How we work"),
-        pic("stack", "Stack: Laravel, Livewire, Vue, React, Postgres, Redis, Docker, Forge, Hetzner, "
-            "Cloudflare, Claude Code, Codex, MCP. House rules: ship in weeks, automate it the second "
-            "time, if it doesn't move a number it waits, own the servers."),
+        pic("stack", " ".join(f"{name.capitalize()}: {', '.join(items)}." for name, items in LAYERS)),
+        pic("rules", "House rules. Ship in weeks, quarters are for reports. Automate it the second time "
+            "you do it. If it doesn't move a number, it waits. Own the servers, sleep at night."),
         pic("outro", "Got a number that needs to move?"),
         "&nbsp;\n".join(pic(f"btn-{k}", label.replace(" ↗", ""), url, responsive=False)
                         for k, label, _, url in BUTTONS),
@@ -713,7 +774,7 @@ def build():
                       header("02", "AI, AT SCALE", "IN PRODUCTION", t, m), ai(t, m),
                       header("03", "WHO WE BUILD WITH", "PARTNERS & PLATFORMS", t, m),
                       *[row(i, t, m) for i in range(len(ROWS))],
-                      header("04", "HOW WE WORK", "SINCE DAY ONE", t, m), stack(t, m),
+                      header("04", "HOW WE WORK", "SINCE 2017", t, m), stack(t, m), rules(t, m),
                       outro(t, m)]
             if not m:
                 pieces += [button(k, label, primary, t) for k, label, primary, _ in BUTTONS]

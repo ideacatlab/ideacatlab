@@ -5,7 +5,7 @@
 </p>
 
 <p>
-<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset=".github/assets/ticker-m-dark.svg"><source media="(max-width: 600px)" srcset=".github/assets/ticker-m-light.svg"><source media="(prefers-color-scheme: dark)" srcset=".github/assets/ticker-dark.svg"><img alt="50+ products shipped. €33.1m client sales · expert marketing. 500+ drivers placed · autorekrut. Brief to production in 6 weeks. Ai agents on real iphones · ali remote. A coding-agent box in ~60s · closedlid. 3 delivery apps, 1 screen · eatdeck. Tested in 58 industries." src=".github/assets/ticker-light.svg" width="100%"></picture>
+<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset=".github/assets/ticker-m-dark.svg"><source media="(max-width: 600px)" srcset=".github/assets/ticker-m-light.svg"><source media="(prefers-color-scheme: dark)" srcset=".github/assets/ticker-dark.svg"><img alt="50+ products shipped. €33.1m client sales · expert marketing. 500+ drivers placed · autorekrut. Brief to production in 6 weeks. 4,000+ real iphones · ali remote. Shipping since 2017. A coding-agent box in ~60s · closedlid. 3 delivery apps, 1 screen · eatdeck. Tested in 58 industries." src=".github/assets/ticker-light.svg" width="100%"></picture>
 </p>
 
 <p>
@@ -38,7 +38,7 @@
 
 <p>
 <a href="https://expertmarketing.ro"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset=".github/assets/row-expert-m-dark.svg"><source media="(max-width: 600px)" srcset=".github/assets/row-expert-m-light.svg"><source media="(prefers-color-scheme: dark)" srcset=".github/assets/row-expert-dark.svg"><img alt="Expert Marketing. €33.1M in client sales." src=".github/assets/row-expert-light.svg" width="100%"></picture></a><br>
-<a href="https://aliremote.com"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset=".github/assets/row-ali-m-dark.svg"><source media="(max-width: 600px)" srcset=".github/assets/row-ali-m-light.svg"><source media="(prefers-color-scheme: dark)" srcset=".github/assets/row-ali-dark.svg"><img alt="ALI Remote. Real iPhones, controlled from a browser." src=".github/assets/row-ali-light.svg" width="100%"></picture></a><br>
+<a href="https://aliremote.com"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset=".github/assets/row-ali-m-dark.svg"><source media="(max-width: 600px)" srcset=".github/assets/row-ali-m-light.svg"><source media="(prefers-color-scheme: dark)" srcset=".github/assets/row-ali-dark.svg"><img alt="ALI Remote, built with the ALI team. 4,000+ real iPhones managed." src=".github/assets/row-ali-light.svg" width="100%"></picture></a><br>
 <a href="https://autorekrut.de"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset=".github/assets/row-autorekrut-m-dark.svg"><source media="(max-width: 600px)" srcset=".github/assets/row-autorekrut-m-light.svg"><source media="(prefers-color-scheme: dark)" srcset=".github/assets/row-autorekrut-dark.svg"><img alt="Autorekrut. 500+ truck drivers placed." src=".github/assets/row-autorekrut-light.svg" width="100%"></picture></a>
 </p>
 
@@ -47,7 +47,11 @@
 </p>
 
 <p>
-<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset=".github/assets/stack-m-dark.svg"><source media="(max-width: 600px)" srcset=".github/assets/stack-m-light.svg"><source media="(prefers-color-scheme: dark)" srcset=".github/assets/stack-dark.svg"><img alt="Stack: Laravel, Livewire, Vue, React, Postgres, Redis, Docker, Forge, Hetzner, Cloudflare, Claude Code, Codex, MCP. House rules: ship in weeks, automate it the second time, if it doesn&#x27;t move a number it waits, own the servers." src=".github/assets/stack-light.svg" width="100%"></picture>
+<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset=".github/assets/stack-m-dark.svg"><source media="(max-width: 600px)" srcset=".github/assets/stack-m-light.svg"><source media="(prefers-color-scheme: dark)" srcset=".github/assets/stack-dark.svg"><img alt="Frontend: React, Next.js, Vue, Livewire, Alpine, Tailwind. Backend: Laravel, FastAPI, Node.js, Python, PHP, queues &amp; workers. Ai: Claude, OpenAI, Gemini, DeepSeek, MCP servers, agent fleets. Automation: iOS device fleets, Playwright, scrapers, webhooks, cron. Data: Postgres, MySQL, Redis, Supabase, SQLite. Infra: Docker, Hetzner, AWS, Vercel, Cloudflare, Forge, Coolify, Tailscale." src=".github/assets/stack-light.svg" width="100%"></picture>
+</p>
+
+<p>
+<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset=".github/assets/rules-m-dark.svg"><source media="(max-width: 600px)" srcset=".github/assets/rules-m-light.svg"><source media="(prefers-color-scheme: dark)" srcset=".github/assets/rules-dark.svg"><img alt="House rules. Ship in weeks, quarters are for reports. Automate it the second time you do it. If it doesn&#x27;t move a number, it waits. Own the servers, sleep at night." src=".github/assets/rules-light.svg" width="100%"></picture>
 </p>
 
 <p>
